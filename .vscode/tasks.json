@@ -25,11 +25,10 @@
     {
       "label": "IdleFantasy-debug: flutter attach",
       "type": "shell",
-      "command": "flutter",
+      "command": "bash",
       "args": [
-        "attach",
-        "-d",
-        "emulator-5554"
+        "-lc",
+        "DEVICE_ID=$(adb devices | awk 'NR>1 && $2==\"device\" && $1 ~ /^emulator-/ {print $1; exit}'); if [[ -z \"$DEVICE_ID\" ]]; then echo 'No running emulator found'; exit 1; fi; flutter attach -d \"$DEVICE_ID\""
       ],
       "options": {
         "cwd": "/Users/alex/Documents/FlutterModules/idle_fantasy_flutter"

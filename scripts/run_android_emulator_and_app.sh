@@ -110,5 +110,9 @@ build_and_install
 launch_app
 
 echo "Done. For Flutter, run:"
+DEVICE_ID="$(adb devices | awk 'NR>1 && $2==\"device\" && $1 ~ /^emulator-/ {print $1; exit}')"
+if [[ -z "$DEVICE_ID" ]]; then
+  DEVICE_ID="<emulator-id>"
+fi
 echo "  cd /Users/alex/Documents/FlutterModules/idle_fantasy_flutter"
-echo "  flutter attach -d emulator-5554"
+echo "  flutter attach -d $DEVICE_ID"
