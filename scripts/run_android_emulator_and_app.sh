@@ -79,6 +79,9 @@ build_and_install() {
   local java_home
   java_home="$(/usr/libexec/java_home -v 21)"
 
+  # Clear stale staged APK payloads from previous failed installs.
+  adb shell rm -f /data/local/tmp/app-debug.apk /data/local/tmp/*.idsig /data/local/tmp/*.dm >/dev/null 2>&1 || true
+
   local install_log
   install_log="$(mktemp)"
   if ! JAVA_HOME="$java_home" ./gradlew :app:installDebug | tee "$install_log"; then
