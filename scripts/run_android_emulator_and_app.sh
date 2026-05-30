@@ -111,7 +111,7 @@ build_and_install
 launch_app
 
 echo "Done. For Flutter, run:"
-DEVICE_ID="$(adb devices | awk 'NR>1 && $2==\"device\" && $1 ~ /^emulator-/ {print $1; exit}')"
+DEVICE_ID="$(adb devices | awk 'NR>1 && $2=="device" && $1 ~ /^emulator-/ {print $1; exit}')"
 if [[ -z "$DEVICE_ID" ]]; then
   DEVICE_ID="<emulator-id>"
 fi
