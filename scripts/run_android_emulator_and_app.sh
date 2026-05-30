@@ -78,8 +78,6 @@ ensure_emulator_running() {
 build_and_install() {
   local java_home
   java_home="$(/usr/libexec/java_home -v 21)"
-  local app_id="com.tristinbaker.idlefantasy"
-  adb uninstall "$app_id" >/dev/null 2>&1 || true
 
   local install_log
   install_log="$(mktemp)"
