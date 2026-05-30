@@ -4,6 +4,11 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT_DIR"
 
+START_FLUTTER_DEBUG=0
+if [[ "${1:-}" == "--flutter" ]]; then
+  START_FLUTTER_DEBUG=1
+fi
+
 find_emulator_bin() {
   if command -v emulator >/dev/null 2>&1; then
     command -v emulator
@@ -104,6 +109,11 @@ launch_app() {
   local app_id="com.tristinbaker.idlefantasy"
   adb shell am start -n "$app_id/com.fantasyidler.MainActivity" >/dev/null
   echo "Launched $app_id"
+
+  if [[ $START_FLUTTER_DEBUG -eq 1 ]]; then
+    adb shell am start -W -a android.intent.action.MAIN -n "$app_id/com.fantasyidler.FlutterDebugActivity" >/dev/null
+    echo "Launched FlutterDebugActivity"
+  fi
 }
 
 ensure_emulator_running
@@ -117,3 +127,7 @@ if [[ -z "$DEVICE_ID" ]]; then
 fi
 echo "  cd /Users/alex/Documents/FlutterModules/idle_fantasy_flutter"
 echo "  flutter attach -d $DEVICE_ID"
+if [[ $START_FLUTTER_DEBUG -eq 0 ]]; then
+  echo "If attach waits, rerun with:"
+  echo "  bash scripts/run_android_emulator_and_app.sh --flutter"
+fi
