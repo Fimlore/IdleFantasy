@@ -12,7 +12,7 @@ pluginManagement {
     }
 }
 dependencyResolutionManagement {
-    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositoriesMode.set(RepositoriesMode.PREFER_PROJECT)
     repositories {
         google()
         mavenCentral()
@@ -20,3 +20,15 @@ dependencyResolutionManagement {
 }
 rootProject.name = "FantasyIdler"
 include(":app")
+
+val localProps = java.util.Properties().apply {
+    val file = file("local.properties")
+    if (file.exists()) {
+        file.inputStream().use { load(it) }
+    }
+}
+
+val flutterModulePath = localProps.getProperty("flutter.module")
+if (!flutterModulePath.isNullOrBlank()) {
+    apply(from = "$flutterModulePath/.android/include_flutter.groovy")
+}
