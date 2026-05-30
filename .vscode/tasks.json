@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "IdleFantasy-debug: run app on emulator",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "scripts/run_android_emulator_and_app.sh"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "JAVA_HOME": "/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home",
+          "ANDROID_HOME": "/opt/homebrew/share/android-commandlinetools",
+          "ANDROID_SDK_ROOT": "/opt/homebrew/share/android-commandlinetools"
+        }
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "IdleFantasy-debug: flutter attach",
+      "type": "shell",
+      "command": "flutter",
+      "args": [
+        "attach",
+        "-d",
+        "emulator-5554"
+      ],
+      "options": {
+        "cwd": "/Users/alex/Documents/FlutterModules/idle_fantasy_flutter"
+      },
+      "problemMatcher": [],
+      "isBackground": true
+    }
+  ]
+}

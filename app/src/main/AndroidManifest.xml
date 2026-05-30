@@ -38,6 +38,11 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".FlutterDebugActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FantasyIdler" />
+
         <receiver
             android:name=".receiver.SessionAlarmReceiver"
             android:exported="false" />
